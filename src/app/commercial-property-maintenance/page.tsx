@@ -307,6 +307,9 @@ export default function CommercialPropertyMaintenancePage() {
             additional work, which may require a separate quote. Learn more about our{" "}
             <Link href="/services/landscape" className="text-green-400 hover:text-green-300 underline">
               landscape project services
+            </Link>. We also offer{" "}
+            <Link href="/services/snow-removal#commercial" className="text-green-400 hover:text-green-300 underline">
+              commercial snow removal for HOAs and property managers
             </Link>.
           </p>
         </div>

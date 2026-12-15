@@ -68,6 +68,7 @@ const individualServices = [
   { title: "Landscape Installation", href: "/services/landscape-installation" },
   { title: "Landscape Cleanup", href: "/services/landscape-cleanup" },
   { title: "Gutter Cleaning", href: "/services/gutter-cleaning" },
+  { title: "Snow Removal", href: "/services/snow-removal" },
   { title: "Total Property Clean", href: "/total-property-clean" },
 ];
 

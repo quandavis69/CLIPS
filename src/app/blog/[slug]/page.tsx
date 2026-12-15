@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/data/blogPosts";
+import { renderWithLinks, stripLinks } from "@/lib/renderWithLinks";
+import Accordion from "@/components/Accordion";
 
 const BASE_URL = "https://clipslawncare.com";
 
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Clips Lawn Care Blog`,
+    title: post.titleTag || `${post.title} | Clips Lawn Care Blog`,
     description: post.metaDescription,
     alternates: { canonical: `/blog/${post.slug}` },
   };
@@ -54,10 +56,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     publisher: { "@type": "Organization", name: "Clips Lawn Care LLC", url: BASE_URL },
   };
 
+  const faqJsonLd = post.faqs && post.faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: post.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: stripLinks(faq.answer) },
+    })),
+  } : null;
+
   return (
     <div className="min-h-screen pt-20 bg-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      {faqJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      )}
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-green-800 to-green-900 py-20">
@@ -83,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {post.intro.map((paragraph, i) => (
             <p key={i} className="text-gray-300 text-lg leading-relaxed mb-6">
-              {paragraph}
+              {renderWithLinks(paragraph)}
             </p>
           ))}
 
@@ -93,12 +108,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <h2 className="text-2xl font-bold text-white mb-3">{section.heading}</h2>
                 {section.body.map((paragraph, i) => (
                   <p key={i} className="text-gray-300 leading-relaxed mb-3">
-                    {paragraph}
+                    {renderWithLinks(paragraph)}
                   </p>
                 ))}
               </div>
             ))}
           </div>
+
+          {/* FAQ */}
+          {post.faqs && post.faqs.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+              <Accordion items={post.faqs} />
+            </div>
+          )}
 
           {/* Related Services */}
           {post.relatedServices.length > 0 && (
@@ -121,8 +144,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {/* CTA */}
           <div className="mt-12 bg-gradient-to-br from-green-900/40 to-black border border-green-800 rounded-2xl p-8 text-center">
             <p className="text-gray-200 text-lg mb-4">
-              Need help maintaining your lawn? Clips Lawn Care provides professional lawn maintenance and
-              landscaping services throughout Bend, Oregon.
+              {renderWithLinks(
+                post.ctaText ||
+                  "Need help maintaining your lawn? Clips Lawn Care provides professional lawn maintenance and landscaping services throughout Bend, Oregon."
+              )}
             </p>
             <Link
               href="/contact"

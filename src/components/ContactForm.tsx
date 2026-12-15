@@ -7,6 +7,7 @@ const services = [
   "Residential Maintenance",
   "Commercial Maintenance",
   "Landscape Services",
+  "Snow Removal",
   "Other",
 ];
 

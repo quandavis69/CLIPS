@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { renderWithLinks } from "@/lib/renderWithLinks";
 
 interface AccordionItem {
   question: string;
@@ -47,7 +48,7 @@ export default function Accordion({ items }: AccordionProps) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-6 pb-5 text-gray-400 leading-relaxed">{item.answer}</p>
+                <p className="px-6 pb-5 text-gray-400 leading-relaxed">{renderWithLinks(item.answer)}</p>
               </div>
             </div>
           </div>

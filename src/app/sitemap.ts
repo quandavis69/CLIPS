@@ -24,6 +24,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/services/landscape-installation", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/landscape-cleanup", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/gutter-cleaning", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/services/snow-removal", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maintenance-signup", priority: 0.9, changeFrequency: "monthly" },
   { path: "/total-property-clean", priority: 0.9, changeFrequency: "monthly" },
   { path: "/landscaping-projects-warranty", priority: 0.8, changeFrequency: "monthly" },

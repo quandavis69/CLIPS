@@ -8,6 +8,7 @@ const services = [
   { name: "Residential", href: "/services/residential" },
   { name: "Commercial/Property Managers", href: "/services/commercial" },
   { name: "Landscape", href: "/services/landscape" },
+  { name: "Snow Removal", href: "/services/snow-removal" },
 ];
 
 const navLinks = [

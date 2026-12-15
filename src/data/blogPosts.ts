@@ -3,6 +3,11 @@ export interface BlogSection {
   body: string[];
 }
 
+export interface BlogFaq {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -13,8 +18,13 @@ export interface BlogPost {
   excerpt: string;
   intro: string[];
   sections: BlogSection[];
+  faqs?: BlogFaq[];
   relatedServices: { title: string; href: string }[];
   relatedPosts: string[];
+  /** Overrides the default generic CTA paragraph shown at the end of the post. */
+  ctaText?: string;
+  /** Overrides the default `${title} | Clips Lawn Care Blog` title tag. */
+  titleTag?: string;
 }
 
 export const categories = [
@@ -296,8 +306,9 @@ export const blogPosts: BlogPost[] = [
     relatedServices: [
       { title: "Irrigation Services", href: "/services/irrigation" },
       { title: "Weekly Lawn Maintenance", href: "/services/lawn-mowing" },
+      { title: "Snow Removal in Bend, Oregon", href: "/services/snow-removal" },
     ],
-    relatedPosts: ["when-to-fertilize-your-lawn-in-bend-oregon"],
+    relatedPosts: ["when-to-fertilize-your-lawn-in-bend-oregon", "winter-property-checklist-bend-oregon"],
   },
   {
     slug: "what-should-be-included-in-a-complete-property-cleanup",
@@ -339,6 +350,7 @@ export const blogPosts: BlogPost[] = [
       { title: "Total Property Clean", href: "/total-property-clean" },
       { title: "Spring & Fall Cleanups", href: "/services/seasonal-cleanups" },
       { title: "Bi-Weekly Property Cleanup", href: "/services/cleanup-maintenance" },
+      { title: "Snow Removal", href: "/services/snow-removal" },
     ],
     relatedPosts: ["how-often-should-you-mow-your-lawn"],
   },
@@ -384,6 +396,86 @@ export const blogPosts: BlogPost[] = [
       { title: "Weed Control", href: "/services/weed-control" },
     ],
     relatedPosts: ["how-often-should-you-mow-your-lawn", "how-to-get-rid-of-weeds-in-your-lawn"],
+  },
+  {
+    slug: "winter-property-checklist-bend-oregon",
+    title: "Winter Property Checklist for Bend, Oregon: Getting Ready for Snow Season",
+    titleTag: "Winter Property Checklist for Bend, Oregon | Snow Season Prep",
+    metaDescription: "A simple winter property checklist for Bend, Oregon homes and businesses, from clearing walkways to planning snow removal before the next snowfall.",
+    category: "Property Maintenance",
+    publishDate: "2026-12-15",
+    excerpt: "A little planning before snow season keeps a Bend property safe, accessible, and easy to maintain all winter.",
+    intro: [
+      "Winter in Bend, Oregon brings cold temperatures, snow, and icy mornings that can catch a property off guard if it isn't ready. Whether you own a home or manage a business, HOA, or rental property, a little planning before snow season arrives goes a long way toward keeping a property safe, accessible, and easy to maintain through the winter months. This checklist walks through the steps we recommend for Bend and Central Oregon properties as the weather turns, from clearing walkways to lining up snow removal before the next storm.",
+    ],
+    sections: [
+      {
+        heading: "Clear and Mark Walkways, Driveways, and Entrances",
+        body: [
+          "Before the first real snowfall, it's worth walking your property and clearing anything that could get in the way once snow starts piling up. Move hoses, toys, planters, decor, and anything else sitting on walkways, driveways, or near entrances, so there's nothing left buried under snow that could trip someone or get damaged by equipment.",
+          "It also helps to mark the edges of driveways and walkways, along with sprinkler heads, low retaining walls, and other landscape features that are easy to see in good weather but disappear once snow covers them. Simple markers or stakes make it easier for anyone clearing snow to avoid damaging hardscaping or irrigation components that are hidden from view.",
+        ],
+      },
+      {
+        heading: "Protect Plants, Shrubs, and Landscape Beds",
+        body: [
+          "Heavy, wet snow can weigh down shrubs and tree branches enough to bend or break them, especially right after a storm. If you notice snow building up heavily on a shrub or small tree, gently brushing it off can help prevent damage.",
+          "It's also worth thinking about where salt and ice melt end up. Runoff from walkways and driveways can affect nearby plants and lawn areas over time, so using these products carefully near landscape beds is worth keeping in mind. Keeping beds tidy and free of leftover debris before winter sets in also makes it easier to spot any issues once the snow melts in spring.",
+        ],
+      },
+      {
+        heading: "Finish Winterizing Your Irrigation System",
+        body: [
+          "If your irrigation system hasn't been winterized yet, this is the time to take care of it. Water left in the lines can freeze and cause real damage to pipes, valves, and sprinkler heads. We cover this in more detail in our guide on how to [prepare your sprinkler system for winter](/blog/how-to-prepare-your-irrigation-system-for-winter), including why clearing the lines before a hard freeze matters so much in Bend's climate.",
+        ],
+      },
+      {
+        heading: "Plan Ahead for Snow Removal",
+        body: [
+          "One of the most useful things you can do before snow season is decide, in advance, who is going to handle snow removal for your property. Waiting until the morning after the first big snowfall to figure this out usually means scrambling, when planning ahead means it's already taken care of.",
+          "For homeowners, this might mean arranging [residential snow removal](/services/snow-removal#residential) for a driveway and walkways. For businesses, HOAs, and rental properties, it often means something more involved, since parking areas, entrances, and walkways used by customers, tenants, or residents all need to stay clear and safe. Planning early also gives you time to ask questions and understand how [snow removal in Bend, Oregon](/services/snow-removal) works with a provider before you actually need it.",
+        ],
+      },
+      {
+        heading: "Residential vs. Commercial Snow Removal",
+        body: [
+          "Snow removal looks a little different depending on the type of property. A home typically needs a driveway, walkway, and entrance kept clear so residents and visitors can come and go safely - residential snow removal is generally scoped around these core areas.",
+          "Businesses, HOAs, and managed properties usually have more ground to cover, including parking lots, multiple entrances, and walkways that see a lot of foot traffic from customers, tenants, or residents. Our [commercial snow removal](/services/snow-removal#commercial) plans are built around that bigger scope, as part of our broader [commercial and HOA maintenance](/services/commercial).",
+        ],
+      },
+      {
+        heading: "After the Snow: Watch for Winter Damage",
+        body: [
+          "Once the snow starts melting, it's worth taking a look around your property for anything that didn't hold up well over the winter. Broken branches, bent or damaged edging, and debris that got buried under snow are common things to find once everything thaws out.",
+          "Addressing these issues early, often as part of a [fall cleanup](/services/seasonal-cleanups) the following season or a dedicated spring reset, helps keep small winter damage from turning into a bigger problem once the growing season starts back up.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When should I start preparing my property for snow season?",
+        answer: "It's best to take care of winterizing tasks, like finishing your irrigation blowout and clearing walkways, before the first hard freeze or snowfall rather than waiting until a storm is already in the forecast.",
+      },
+      {
+        question: "Do I need a professional for snow removal, or can I handle it myself?",
+        answer: "Many homeowners handle smaller driveways and walkways themselves, while others prefer to have [snow removal in Bend, Oregon](/services/snow-removal) handled for them. Businesses, HOAs, and managed properties often find it helpful to have a dedicated provider, given the larger areas involved.",
+      },
+      {
+        question: "Is snow removal different for businesses and HOAs than for homes?",
+        answer: "Yes. [Commercial snow removal](/services/snow-removal#commercial) generally covers more ground, like parking areas and multiple entrances, compared to [residential snow removal](/services/snow-removal#residential), which is scoped around a single driveway and walkway.",
+      },
+      {
+        question: "What should I do if I notice damage after the snow melts?",
+        answer: "Take note of any broken branches, damaged edging, or debris, and address it as part of your next cleanup or routine maintenance visit.",
+      },
+    ],
+    relatedServices: [
+      { title: "Snow Removal", href: "/services/snow-removal" },
+      { title: "Irrigation Services", href: "/services/irrigation" },
+      { title: "Spring & Fall Cleanups", href: "/services/seasonal-cleanups" },
+    ],
+    relatedPosts: ["how-to-prepare-your-irrigation-system-for-winter", "what-should-be-included-in-a-complete-property-cleanup"],
+    ctaText: "Need help keeping your property clear this winter? Clips provides residential and commercial snow removal in Bend and Central Oregon. [Request a free quote](/contact) or call 541-305-8500.",
   },
 ];
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Accordion from "@/components/Accordion";
+import { renderWithLinks, stripLinks } from "@/lib/renderWithLinks";
 
 interface ServiceDetailSection {
   heading: string;
@@ -71,7 +72,7 @@ export default function ServiceDetailLayout({
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      acceptedAnswer: { "@type": "Answer", text: stripLinks(faq.answer) },
     })),
   } : null;
 
@@ -128,7 +129,7 @@ export default function ServiceDetailLayout({
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">{section.heading}</h2>
               {section.body.map((paragraph, i) => (
                 <p key={i} className="text-gray-300 text-lg leading-relaxed mb-3">
-                  {paragraph}
+                  {renderWithLinks(paragraph)}
                 </p>
               ))}
             </div>
