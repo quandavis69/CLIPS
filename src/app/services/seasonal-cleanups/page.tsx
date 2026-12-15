@@ -14,6 +14,12 @@ export default function SeasonalCleanupsPage() {
       eyebrow="One-Time Service"
       title="Spring & Fall Cleanups"
       intro="Reset your property for the season ahead with a thorough, one-time cleanup, available throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      image={{
+        src: "/gallery/leaf-blower-cleanup.jpg",
+        alt: "Clips Lawn Care crew member clearing fallen leaves and debris with a leaf blower",
+        width: 1500,
+        height: 2000,
+      }}
       sections={[
         {
           heading: "Spring Cleanup",

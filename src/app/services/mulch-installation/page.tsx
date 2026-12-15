@@ -14,6 +14,12 @@ export default function MulchInstallationPage() {
       eyebrow="Landscape Projects"
       title="Mulch Installation"
       intro="Fresh mulch beds that lock in moisture, suppress weeds, and finish off your landscape design throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      image={{
+        src: "/gallery/mulch-bed-before-after.jpg",
+        alt: "Before and after of a street-side landscape bed refreshed with new mulch",
+        width: 1774,
+        height: 887,
+      }}
       sections={[
         {
           heading: "What's Included",
