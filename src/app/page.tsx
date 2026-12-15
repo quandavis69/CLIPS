@@ -120,7 +120,7 @@ const galleryTeaser = [
   { src: "/gallery/lawn-before-after.png", alt: "Before and after lawn transformation from bare dirt to lush grass" },
   { src: "/gallery/patio-before-after.jpg", alt: "Before and after flagstone patio restoration" },
   { src: "/gallery/sod-installation.png", alt: "Fresh sod installation in progress" },
-  { src: "/gallery/striped-lawn-playground.png", alt: "Freshly striped backyard lawn" },
+  { src: "/gallery/crew-debris-haul-promo.jpg", alt: "Clips Lawn Care crew hauling debris away in a trailer" },
 ];
 
 const faqs = [
