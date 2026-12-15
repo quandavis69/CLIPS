@@ -14,6 +14,12 @@ export default function LandscapeInstallationPage() {
       eyebrow="Landscape Projects"
       title="Landscape Installation"
       intro="New garden beds and planting designed and installed to fit your property, throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      image={{
+        src: "/gallery/stepping-stone-path-before-after.jpg",
+        alt: "Before and after of a stepping stone path set into a freshly mulched entry bed",
+        width: 1774,
+        height: 887,
+      }}
       sections={[
         {
           heading: "Garden Beds",

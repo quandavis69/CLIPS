@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Accordion from "@/components/Accordion";
 import { renderWithLinks, stripLinks } from "@/lib/renderWithLinks";
 
@@ -17,6 +18,13 @@ interface ServiceFaq {
   answer: string;
 }
 
+interface ServiceImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 interface ServiceDetailLayoutProps {
   eyebrow: string;
   title: string;
@@ -26,6 +34,7 @@ interface ServiceDetailLayoutProps {
   relatedServices: RelatedService[];
   path: string;
   faqs?: ServiceFaq[];
+  image?: ServiceImage;
 }
 
 const BASE_URL = "https://clipslawncare.com";
@@ -39,6 +48,7 @@ export default function ServiceDetailLayout({
   relatedServices,
   path,
   faqs,
+  image,
 }: ServiceDetailLayoutProps) {
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -120,6 +130,24 @@ export default function ServiceDetailLayout({
           </div>
         </div>
       </section>
+
+      {/* Project Photo */}
+      {image && (
+        <section className="py-12 bg-black">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-xl">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                className="w-full h-auto object-cover"
+                sizes="(max-width: 896px) 100vw, 896px"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Detail Sections */}
       <section className="py-20 bg-black">

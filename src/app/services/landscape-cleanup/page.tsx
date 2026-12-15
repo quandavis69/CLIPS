@@ -14,6 +14,12 @@ export default function LandscapeCleanupPage() {
       eyebrow="Landscape Projects"
       title="Landscape Cleanup & Restoration"
       intro="One-time cleanups and full restoration projects to reset a yard that's gotten overgrown, neglected, or storm-damaged, throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      image={{
+        src: "/gallery/shrub-bed-before-after.jpg",
+        alt: "Before and after of an overgrown shrub bed cleared, mulched, and restored",
+        width: 2000,
+        height: 657,
+      }}
       sections={[
         {
           heading: "Cleanups",

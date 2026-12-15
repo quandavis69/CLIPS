@@ -14,6 +14,12 @@ export default function RockInstallationPage() {
       eyebrow="Landscape Projects"
       title="Rock Installation"
       intro="Decorative rock beds and borders that hold up to Central Oregon's wind and weather, installed throughout Bend, Redmond, Sunriver, and the surrounding area."
+      image={{
+        src: "/gallery/rock-driveway-before-after.jpg",
+        alt: "Before and after of a dirt driveway transformed with fresh decorative rock",
+        width: 1536,
+        height: 1024,
+      }}
       sections={[
         {
           heading: "What's Included",

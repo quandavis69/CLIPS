@@ -14,6 +14,12 @@ export default function ShrubPruningPage() {
       eyebrow="Landscape Care"
       title="Shrub Pruning & Hedging"
       intro="Keep shrubs and hedges neat with scheduled trimming and pruning throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      image={{
+        src: "/gallery/tree-pruning-ladder.jpg",
+        alt: "Clips Lawn Care crew member pruning a tree with a pole saw",
+        width: 1500,
+        height: 2000,
+      }}
       sections={[
         {
           heading: "How It Works",
