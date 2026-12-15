@@ -120,7 +120,11 @@ export default function ServiceAreaPage() {
               <Link href="/services" className="text-green-400 hover:text-green-300 underline">
                 lawn care and landscaping services
               </Link>{" "}
-              in each community.
+              in each community, including{" "}
+              <Link href="/services/snow-removal" className="text-green-400 hover:text-green-300 underline">
+                snow removal across Central Oregon
+              </Link>
+              .
             </p>
           </div>
 

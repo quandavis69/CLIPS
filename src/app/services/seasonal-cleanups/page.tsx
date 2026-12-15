@@ -23,7 +23,10 @@ export default function SeasonalCleanupsPage() {
         },
         {
           heading: "Fall Cleanup",
-          body: ["Remove seasonal leaves and debris and prepare your property for winter."],
+          body: [
+            "Remove seasonal leaves and debris and prepare your property for winter.",
+            "Looking further ahead? We also offer [snow removal this winter](/services/snow-removal) for residential and commercial properties.",
+          ],
         },
         {
           heading: "How It Works",

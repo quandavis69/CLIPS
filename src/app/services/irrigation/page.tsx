@@ -38,6 +38,7 @@ export default function IrrigationPage() {
           heading: "Fall/Winter Blowout",
           body: [
             "Clear water from your irrigation lines before winter to help protect your system from freeze damage.",
+            "Once winter arrives, we also provide [snow removal services](/services/snow-removal) for residential and commercial properties.",
           ],
         },
       ]}

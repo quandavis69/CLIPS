@@ -5,7 +5,14 @@ interface MaintenancePlansProps {
   audience: "residential" | "commercial";
 }
 
-const maintenanceServices = [
+interface MaintenanceService {
+  title: string;
+  description: string;
+  href: string;
+  hrefByAudience?: Partial<Record<MaintenancePlansProps["audience"], string>>;
+}
+
+const maintenanceServices: MaintenanceService[] = [
   {
     title: "Weekly Lawn Maintenance",
     description: "Weekly mowing, edging as needed, and blowing of driveways, walkways, and patios - the included base of every package.",
@@ -50,6 +57,15 @@ const maintenanceServices = [
     title: "Shrub Pruning & Hedging",
     description: "Scheduled trimming and pruning for larger or specialized shrub and hedge projects.",
     href: "/services/shrub-pruning",
+  },
+  {
+    title: "Snow Removal",
+    description: "Residential and commercial snow removal for driveways, walkways, parking areas, and entrances.",
+    href: "/services/snow-removal",
+    hrefByAudience: {
+      residential: "/services/snow-removal#residential",
+      commercial: "/services/snow-removal#commercial",
+    },
   },
 ];
 
@@ -170,16 +186,19 @@ export default function MaintenancePlans({ audience }: MaintenancePlansProps) {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {maintenanceServices.map((service) => (
-              <Link
-                key={service.href}
-                href={service.href}
-                className="block bg-gray-900 rounded-2xl p-8 border border-gray-800 hover:border-green-500 transition-colors"
-              >
-                <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
-                <p className="text-gray-400">{service.description}</p>
-              </Link>
-            ))}
+            {maintenanceServices.map((service) => {
+              const href = service.hrefByAudience?.[audience] ?? service.href;
+              return (
+                <Link
+                  key={service.href}
+                  href={href}
+                  className="block bg-gray-900 rounded-2xl p-8 border border-gray-800 hover:border-green-500 transition-colors"
+                >
+                  <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
+                  <p className="text-gray-400">{service.description}</p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

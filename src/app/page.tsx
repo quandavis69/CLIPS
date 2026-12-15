@@ -154,7 +154,7 @@ const faqs = [
   },
   {
     question: "Do you offer seasonal services?",
-    answer: "Yes. In addition to our regular maintenance plans, we offer spring and fall aeration and dethatching, irrigation turn-on and blow-out, and seasonal cleanups.",
+    answer: "Yes. In addition to our regular maintenance plans, we offer spring and fall aeration and dethatching, irrigation turn-on and blow-out, seasonal cleanups, [and snow removal](/services/snow-removal).",
   },
 ];
 
@@ -450,6 +450,23 @@ export default async function Home() {
             <Link
               href="/total-property-clean"
               className="flex-shrink-0 inline-flex items-center justify-center bg-green-500 text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-400 transition-colors"
+            >
+              Learn More
+            </Link>
+          </div>
+
+          {/* Snow Removal Promo */}
+          <div className="mt-6 bg-gray-800/50 border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-gray-300 text-center md:text-left">
+              Winter is here: we now offer residential and commercial{" "}
+              <Link href="/services/snow-removal" className="text-green-400 hover:text-green-300 underline">
+                snow removal in Bend
+              </Link>{" "}
+              and Central Oregon.
+            </p>
+            <Link
+              href="/services/snow-removal"
+              className="flex-shrink-0 inline-flex items-center justify-center border-2 border-green-500 text-green-400 px-6 py-3 rounded-full font-semibold hover:bg-green-500 hover:text-black transition-colors"
             >
               Learn More
             </Link>

@@ -5,6 +5,7 @@ const services = [
   { name: "Residential", href: "/services/residential" },
   { name: "Commercial/Property Managers", href: "/services/commercial" },
   { name: "Landscape", href: "/services/landscape" },
+  { name: "Snow Removal", href: "/services/snow-removal" },
   { name: "Weekly Sign-Up", href: "/maintenance-signup" },
   { name: "Total Property Clean", href: "/total-property-clean" },
   { name: "HOA & Commercial Billing", href: "/commercial-property-maintenance" },
