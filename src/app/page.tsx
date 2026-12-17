@@ -108,7 +108,7 @@ export default async function Home() {
     <div className="clips-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(catalog)}} />
       <section className="field">
-        <Image src="/gallery/lawn-lake.png" alt="Fresh mowing stripes beside the water in Bend, Oregon" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/gallery/lawn-lake.png" alt="Fresh mowing stripes beside the water in Bend, Oregon" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
         <div className="shade"><div className="wrap">
           <p className="eyebrow">Bend, Oregon &nbsp; / &nbsp; Locally owned</p>
           <h1>Lawn care &amp; <br/>landscaping <br/>in Bend, Oregon.</h1>
@@ -128,7 +128,7 @@ export default async function Home() {
         <div className="trio">{services.map((service,i)=>
           <article key={service.href}>
             <Link href={service.href}>
-              <div className="frame"><Image src={service.image} alt="" fill sizes="(min-width: 850px) 32vw, 92vw" className="object-cover" /></div>
+              <div className="frame"><Image src={service.image} alt="" fill sizes="(min-width: 850px) 28vw, 88vw" className="object-cover" /></div>
               <h3>{service.title} <span aria-hidden>→</span></h3>
             </Link>
             <p>{service.description}</p>
@@ -149,7 +149,7 @@ export default async function Home() {
       <section className="wrap block-space">
         <p className="eyebrow">From our crew</p><h2>Before &amp; after</h2>
         <div className="pair">{galleryTeaser.slice(0,2).map((photo,i)=><figure key={photo.src}>
-          <Image src={photo.src} width={960} height={600} sizes="(min-width: 850px) 46vw, 92vw" alt={photo.alt} className="w-full h-auto rounded-xl"/>
+          <Image src={photo.src} width={960} height={600} sizes="(min-width: 850px) 43vw, 88vw" alt={photo.alt} className="w-full h-auto rounded-xl"/>
           <figcaption>{i ? "Flagstone patio restoration" : "Lawn restoration"}</figcaption></figure>)}</div>
         <Link href="/gallery" className="under">Explore the project gallery →</Link>
       </section>

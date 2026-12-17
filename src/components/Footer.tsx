@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Quick Links</h4>
+            <h2 className="font-semibold text-lg mb-6">Quick Links</h2>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Our Services</h4>
+            <h2 className="font-semibold text-lg mb-6">Our Services</h2>
             <ul className="space-y-3">
               {services.map((service) => (
                 <li key={service.href}>
@@ -110,7 +110,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Get In Touch</h4>
+            <h2 className="font-semibold text-lg mb-6">Get In Touch</h2>
             <ul className="space-y-4">
               <li>
                 <a href="tel:541-305-8500" className="flex items-start gap-3 text-gray-400 hover:text-white transition-colors">
