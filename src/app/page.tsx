@@ -109,13 +109,13 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(catalog)}} />
       <section className="field">
         <Image src="/gallery/lawn-lake.png" alt="Fresh mowing stripes beside the water in Bend, Oregon" fill priority sizes="100vw" className="object-cover" />
-        <div className="wrap">
+        <div className="shade"><div className="wrap">
           <p className="eyebrow">Bend, Oregon &nbsp; / &nbsp; Locally owned</p>
           <h1>Lawn care &amp; <br/>landscaping <br/>in Bend, Oregon.</h1>
           <p className="lede">Weekly mowing from $60, seasonal cleanups and landscape projects. Get a free estimate on site or from your photos.</p>
           <div className="actions"><Link className="primary" href="/contact">Get a free quote <span aria-hidden>→</span></Link>
           <a className="under" href="tel:+15413058500">541-305-8500</a></div>
-        </div>
+        </div></div>
       </section>
       <div className="proof"><div className="wrap">
         <Link href="/maintenance-signup">Build your weekly plan →</Link>
