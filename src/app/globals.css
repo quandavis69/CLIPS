@@ -33,9 +33,9 @@ html {scroll-padding-top:100px}
 .clips-home {background:#fafbf6;color:#12291f;padding-top:76px;--leaf:#b4ee76}
 .clips-home .wrap {width:min(88%,1240px);margin:auto}
 .clips-home .field {position:relative;isolation:isolate;color:white;background:#11271b}
-.clips-home .field img {z-index:-2;object-position:55% center}
-.clips-home .clips-home .field:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,20,14,.92),rgba(4,20,14,.68) 42%,transparent 88%),linear-gradient(0deg,#071a1166,transparent)}
-.clips-home .clips-home .field .wrap {padding-block:clamp(75px,8vw,130px)}
+.clips-home .field img {object-position:55% center;filter:brightness(.8)}
+.clips-home .clips-home .field .shade {position:relative;background:linear-gradient(90deg,rgba(3,22,14,.91) 0%,rgba(3,22,14,.67) 43%,rgba(3,22,14,.02) 90%);padding:96px 0}
+.clips-home 
 .clips-home .eyebrow {font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.15em;color:#27633c;display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .clips-home .eyebrow:before {content:"";height:2px;width:32px;background:currentColor}
 .clips-home .field .eyebrow,.clips-home .plan .eyebrow,.clips-home .plan h3 span {color:var(--leaf)}
@@ -79,11 +79,11 @@ html {scroll-padding-top:100px}
 @media(max-width:849px){
  .clips-home :is(.trio,.split,.pair){grid-template-columns:1fr;gap:32px}
  .clips-home .proof .wrap{flex-wrap:wrap;font-size:14px;justify-content:center;gap:10px 20px}
- .clips-home .field:before{background:linear-gradient(90deg,#081d16dc,transparent 140%),linear-gradient(0deg,#051f16aa,transparent)}
+ .clips-home .field .shade{background:linear-gradient(95deg,rgba(2,22,14,.82),rgba(2,22,14,.46));padding:66px 0}
  .clips-home .actions {gap:20px;font-size:15px}
  .clips-home .primary{padding:14px 16px;gap:10px}
- .clips-home h1{font-size:clamp(36px,11.4vw,68px)}
- .clips-home .field .wrap{padding-block:72px}
+ .clips-home h1{font-size:clamp(32px,10.1vw,68px)}
+ 
  .clips-home .eyebrow{font-size:10px}
  .clips-home .block-space p:not(.eyebrow){font-size:16px}
 }
