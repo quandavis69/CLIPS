@@ -2,7 +2,7 @@
 
 import { recordQuote } from "@/lib/quoteTracking";
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+
 
 const services = [
   "Residential Maintenance",
@@ -64,12 +64,13 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<"sent" | "email-client" | null>(null);
-  const searchParams = useSearchParams();
+
 
   // Pre-fills the form when arriving from a link that specifies context,
   // e.g. the Commercial Property Maintenance page's "Request a Commercial
   // Quote" buttons (?service=...&propertyType=...&note=...).
   useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
     const service = searchParams.get("service");
     const propertyType = searchParams.get("propertyType");
     const note = searchParams.get("note");
@@ -81,7 +82,6 @@ export default function ContactForm() {
       propertyType: propertyType && propertyTypes.includes(propertyType) ? propertyType : prev.propertyType,
       message: note ? `${note}\n\n${prev.message}`.trim() : prev.message,
     }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const totalFileBytes = files.reduce((sum, f) => sum + f.size, 0);
@@ -179,22 +179,22 @@ export default function ContactForm() {
   return (
     <div className="min-h-screen pt-20 bg-black">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-green-800 to-green-900 py-20">
+      <section className="bg-[#113927] py-8 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-green-400 font-semibold text-sm uppercase tracking-wider">Contact Us</span>
-            <h1 className="text-5xl md:text-6xl font-extrabold text-white mt-2 mb-6 tracking-tight">
+            <span className="text-[#b4ee76] font-semibold text-sm uppercase tracking-wider">Bend &amp; Central Oregon</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mt-2 mb-3 tracking-tight">
               Get Your Free Quote
             </h1>
-            <p className="text-xl text-green-100">
-              Ready to transform your lawn? Fill out the form below or give us a call. We&apos;ll get back to you within 24 hours.
+            <p className="text-base md:text-xl text-green-100">
+              Choose a visit or send photos for a virtual estimate. We’ll follow up within 24 hours.
             </p>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 bg-black">
+      <section className="py-7 md:py-14 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Info */}
@@ -259,8 +259,8 @@ export default function ContactForm() {
 
             {/* Contact Form */}
             <div className="order-1 lg:order-2 lg:col-span-2">
-              <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-800">
-                <h2 className="text-2xl font-bold text-white mb-6">Request a Free Quote</h2>
+              <div className="bg-gray-900 rounded-2xl shadow-lg p-5 sm:p-8 border border-gray-800">
+                <h2 className="text-2xl font-bold text-white mb-6">Your project details</h2>
 
                 {isSubmitted ? (
                   <div className="text-center py-12">
