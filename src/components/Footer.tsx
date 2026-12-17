@@ -56,7 +56,7 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex gap-4">
               <a
-                href="https://www.facebook.com/share/14w4V8fcG2f/?mibextid=wwXIfr"
+                href="https://www.facebook.com/887858487755496"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Clips Lawn Care on Facebook"
@@ -148,7 +148,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              © {currentYear} Clips Lawncare. All rights reserved.
+              © {currentYear} Clips Lawn Care LLC · Oregon LCB #100947
             </p>
             <div className="flex gap-6 text-sm text-gray-400">
               <Link href="/privacy-policy" className="hover:text-white transition-colors">

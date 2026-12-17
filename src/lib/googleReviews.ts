@@ -62,7 +62,7 @@ export async function getGooglePlaceReviews(): Promise<GooglePlaceReviews | null
     const reviews: GoogleReview[] = (data.reviews ?? []).map((review) => ({
       authorName: review.authorAttribution?.displayName ?? "Google User",
       authorPhotoUrl: review.authorAttribution?.photoUri,
-      rating: review.rating ?? 5,
+      rating: review.rating ?? 0,
       text: review.text?.text ?? review.originalText?.text ?? "",
       relativeTime: review.relativePublishTimeDescription ?? "",
     }));

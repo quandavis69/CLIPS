@@ -58,7 +58,7 @@ const localBusinessJsonLd = {
     { "@type": "City", name: "La Pine, OR" },
   ],
   sameAs: [
-    "https://www.facebook.com/share/14w4V8fcG2f/?mibextid=wwXIfr",
+    "https://www.facebook.com/887858487755496",
     "https://www.instagram.com/clipslawncarebend",
   ],
 };
