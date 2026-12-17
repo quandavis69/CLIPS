@@ -1,5 +1,6 @@
 "use client";
 
+import { recordQuote } from "@/lib/quoteTracking";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -123,6 +124,7 @@ export default function ContactForm() {
         body: submission,
       });
       delivered = res.ok;
+      if (delivered) await recordQuote(res, "contact");
     } catch {
       delivered = false;
     }
