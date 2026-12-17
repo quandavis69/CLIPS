@@ -1,5 +1,6 @@
 "use client";
 
+import { recordQuote } from "@/lib/quoteTracking";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -294,6 +295,7 @@ export default function MaintenanceSignupForm() {
         body: submission,
       });
       delivered = res.ok;
+      if (delivered) await recordQuote(res, "maintenance");
     } catch {
       delivered = false;
     }

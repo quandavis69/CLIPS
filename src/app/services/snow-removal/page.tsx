@@ -38,11 +38,11 @@ const faqs = [
   },
   {
     question: "What is included in residential snow removal?",
-    answer: "[WILL TO CONFIRM: exactly what residential snow removal includes - for example, which areas of a property are cleared and whether de-icing is part of the service].",
+    answer: "Your quote will list the areas we agree to clear. Tell us which driveways, walkways and entrances you use most.",
   },
   {
     question: "What is included in commercial snow removal?",
-    answer: "[WILL TO CONFIRM: exactly what commercial snow removal includes - for example, which areas of a property are cleared and whether de-icing is part of the service].",
+    answer: "Your quote will specify the parking areas, entrances and shared paths selected for your property.",
   },
   {
     question: "How do I get a snow removal quote?",
@@ -183,7 +183,7 @@ export default function SnowRemovalPage() {
               Oregon, as part of our {renderWithLinks("[residential lawn care and maintenance](/services/residential)")} services.
             </p>
             <p className="text-gray-300 text-lg leading-relaxed">
-              [WILL TO CONFIRM: exactly what residential snow removal includes].
+              For a virtual estimate, send a photo from the street and point out any gates or tight spaces.
             </p>
           </div>
 
@@ -198,7 +198,7 @@ export default function SnowRemovalPage() {
               {renderWithLinks("[HOA and commercial property maintenance plans](/commercial-property-maintenance)")}.
             </p>
             <p className="text-gray-300 text-lg leading-relaxed">
-              [WILL TO CONFIRM: exactly what commercial snow removal includes].
+              Include your opening hours and the entrances that need to be accessible first.
             </p>
           </div>
 

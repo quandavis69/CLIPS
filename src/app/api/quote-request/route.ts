@@ -20,17 +20,24 @@ export async function POST(request: Request) {
   const email = field(data, "email").trim();
   const message = field(data, "message").trim();
 
-  if (!name || !email || !message) {
+  const phone = field(data, "phone").trim();
+  const contactMethod = field(data, "contactMethod") || "Email";
+  const validContact = contactMethod === "Email"
+    ? /^[^\s@]+@[^\s@]+$/.test(email)
+    : (contactMethod === "Phone" || contactMethod === "Text") &&
+      /^1?[0-9]{10}$/.test(phone.replace(/\D/g, ""));
+
+  if (!name || !validContact || !message) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
 
   const payload = {
     name,
     email,
-    phone: field(data, "phone"),
+    phone,
     service: field(data, "service"),
     propertyType: field(data, "propertyType"),
-    contactMethod: field(data, "contactMethod"),
+    contactMethod,
     estimateType: field(data, "estimateType") === "virtual" ? "Virtual Estimate" : "In-Person Estimate",
     address: field(data, "address"),
     city: field(data, "city"),

@@ -56,7 +56,7 @@ export async function sendQuoteRequestEmail(payload: QuoteRequestPayload, attach
 
   const lines: string[] = [`New quote request from ${payload.name}`];
   if (payload.phone) lines.push(`Phone: ${payload.phone}`);
-  lines.push(`Email: ${payload.email}`);
+  if (payload.email) lines.push(`Email: ${payload.email}`);
   if (payload.service) lines.push(`Service: ${payload.service}`);
   if (payload.propertyType) lines.push(`Property Type: ${payload.propertyType}`);
   if (payload.contactMethod) lines.push(`Preferred Contact Method: ${payload.contactMethod}`);
@@ -72,7 +72,7 @@ export async function sendQuoteRequestEmail(payload: QuoteRequestPayload, attach
     await transporter.sendMail({
       from: `"Clips Lawncare Website" <${process.env.GMAIL_USER}>`,
       to,
-      replyTo: payload.email,
+      replyTo: payload.email || undefined,
       subject: `${payload.estimateType} Request - ${payload.service || "General Inquiry"}`,
       text: lines.join("\n"),
       attachments,

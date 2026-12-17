@@ -29,8 +29,9 @@ export async function sendQuoteRequestSms(payload: QuoteRequestPayload, hasAttac
   }
 
   const lines: string[] = [`New quote request from ${payload.name}`];
+  if (payload.contactMethod) lines.push(`Preferred contact: ${payload.contactMethod}`);
   if (payload.phone) lines.push(`Phone: ${payload.phone}`);
-  lines.push(`Email: ${payload.email}`);
+  if (payload.email) lines.push(`Email: ${payload.email}`);
   if (payload.service) lines.push(`Service: ${payload.service}`);
   if (payload.propertyType) lines.push(`Property Type: ${payload.propertyType}`);
   lines.push(`Estimate Type: ${payload.estimateType}`);
