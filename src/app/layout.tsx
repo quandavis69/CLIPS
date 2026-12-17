@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: "Lawn Care & Landscaping in Bend, OR | Clips Lawn Care",
   description: "Residential and commercial lawn maintenance, landscape projects, and property care for Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
-  keywords: "lawn care Bend Oregon, lawn care Redmond Oregon, lawn care Central Oregon, landscaping Bend Oregon, commercial landscaping Bend Oregon, HOA landscaping Bend Oregon, lawn maintenance Bend Oregon, landscape installation Central Oregon",
+  
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -31,17 +31,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: BASE_URL,
+
     siteName: "Clips Lawn Care",
     title: "Lawn Care & Landscaping in Bend, OR | Clips Lawn Care",
     description: "Residential and commercial lawn maintenance, landscape projects, and property care for Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
-    images: [{ url: "/logo.png" }],
+    images: [{ url: "/gallery/lawn-lake.png", width: 863, height: 503, alt: "Weekly lawn care in Bend by Clips" }],
   },
 };
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": BASE_URL + "/#business",
   name: "Clips Lawn Care LLC",
   url: BASE_URL,
   logo: `${BASE_URL}/logo.png`,
@@ -57,7 +58,7 @@ const localBusinessJsonLd = {
     { "@type": "City", name: "La Pine, OR" },
   ],
   sameAs: [
-    "https://www.facebook.com/share/14w4V8fcG2f/?mibextid=wwXIfr",
+    "https://www.facebook.com/887858487755496",
     "https://www.instagram.com/clipslawncarebend",
   ],
 };
@@ -85,8 +86,9 @@ export default function RootLayout({
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+        <a className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:text-black focus:p-4" href="#content">Skip to content</a>
         <Header />
-        <main>{children}</main>
+        <main id="content">{children}</main>
         <Footer />
       </body>
     </html>

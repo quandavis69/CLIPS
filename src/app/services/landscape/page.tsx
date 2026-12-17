@@ -176,7 +176,7 @@ export default function LandscapePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/contact"
+                href="/contact?service=Landscape%20Services"
                 className="inline-flex items-center justify-center bg-white text-green-800 px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-50 transition-colors"
               >
                 Get Free Quote
@@ -348,11 +348,11 @@ export default function LandscapePage() {
             Ready to Transform Your Landscape?
           </h2>
           <p className="text-xl text-green-100 mb-8">
-            Get a free consultation and quote for your landscape project. We&apos;ll work with you to create the outdoor space of your dreams.
+            Tell us what you want to change, the approximate area and your preferred timing. Upload photos or request a free walkthrough.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/contact"
+              href="/contact?service=Landscape%20Services"
               className="inline-flex items-center justify-center bg-white text-green-800 px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-50 transition-colors shadow-lg"
             >
               Get Your Free Quote

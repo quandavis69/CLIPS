@@ -29,7 +29,7 @@ export default async function TestimonialsPage() {
         badge: (review.service ?? null) as string | null,
       }));
 
-  const averageRating = googleData?.rating ?? 5.0;
+  const averageRating = googleData?.rating;
   const totalReviews = googleData?.userRatingCount;
 
   return (
@@ -61,26 +61,11 @@ export default async function TestimonialsPage() {
       {/* Stats Section */}
       <section className="py-12 bg-gray-900 border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <p className="text-4xl font-bold text-green-400">
-                {totalReviews ? `${totalReviews}+` : "200+"}
-              </p>
-              <p className="text-gray-400">Happy Customers</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-green-400">{averageRating.toFixed(1)}</p>
-              <p className="text-gray-400">Average Rating</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-green-400">100%</p>
-              <p className="text-gray-400">Satisfaction Rate</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-green-400">5</p>
-              <p className="text-gray-400">Cities Served</p>
-            </div>
-          </div>
+          {averageRating && totalReviews ? (
+            <p className="text-center text-xl text-white">
+              <strong className="text-green-400">{averageRating.toFixed(1)} out of 5</strong> from {totalReviews} Google reviews
+            </p>
+          ) : <p className="text-center text-xl text-white">Selected customer reviews</p>}
           {googleData?.mapsUri && (
             <div className="text-center mt-8">
               <a

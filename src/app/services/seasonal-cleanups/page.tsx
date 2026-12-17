@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ServiceDetailLayout from "@/components/ServiceDetailLayout";
 
 export const metadata: Metadata = {
-  title: "Spring & Fall Cleanups in Central Oregon | Clips Lawn Care",
+  title: "Spring & Fall Yard Cleanup in Bend & Redmond, OR | Clips Lawn Care",
   description: "One-time spring and fall seasonal cleanups from Clips Lawn Care for properties in Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
   alternates: { canonical: "/services/seasonal-cleanups" },
 };
@@ -13,7 +13,7 @@ export default function SeasonalCleanupsPage() {
       path="/services/seasonal-cleanups"
       eyebrow="One-Time Service"
       title="Spring & Fall Cleanups"
-      intro="Reset your property for the season ahead with a thorough, one-time cleanup, available throughout Bend, Redmond, Sunriver, and the surrounding Central Oregon area."
+      intro="Need pine needles cleared from your beds or leaves hauled away? Request a one-time yard cleanup in Bend, Redmond or nearby Central Oregon communities."
       image={{
         src: "/gallery/leaf-blower-cleanup.jpg",
         alt: "Clips Lawn Care crew member clearing fallen leaves and debris with a leaf blower",
@@ -24,7 +24,7 @@ export default function SeasonalCleanupsPage() {
         {
           heading: "Spring Cleanup",
           body: [
-            "Prepare your property for the growing season by removing accumulated debris, clearing eligible landscape beds, and addressing seasonal maintenance needs.",
+            "Show us where winter debris has collected. For a virtual estimate, send a wide photo of the yard, a close-up of the deepest buildup and a photo of the gate or access path. Tell us whether you need debris hauled away.",
           ],
         },
         {

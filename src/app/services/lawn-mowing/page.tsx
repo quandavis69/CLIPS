@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ServiceDetailLayout from "@/components/ServiceDetailLayout";
 
 export const metadata: Metadata = {
-  title: "Lawn Mowing in Central Oregon | Clips Lawn Care",
-  description: "Weekly lawn mowing, edging, and blowing from Clips Lawn Care, the included base of our Build-Your-Own Maintenance Package for homes and businesses in Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
+  title: "Weekly Lawn Mowing in Bend & Redmond, OR | Clips Lawn Care",
+  description: "Weekly mowing from $60 in Bend and Redmond, Oregon. Includes edging as needed and clearing clippings from hard surfaces. Build your plan or get a free quote.",
   alternates: { canonical: "/services/lawn-mowing" },
 };
 
@@ -13,7 +13,7 @@ export default function LawnMowingPage() {
       path="/services/lawn-mowing"
       eyebrow="Weekly Lawn Maintenance"
       title="Lawn Mowing, Edging & Blowing"
-      intro="Our straightforward weekly maintenance service keeps your lawn neat, clean, and consistently maintained throughout the season across Central Oregon."
+      intro="Weekly lawn care in Bend and Redmond starts at $60 per visit. We mow, edge as needed and clear clippings from paths and driveways."
       sections={[
         {
           heading: "What's Included",
@@ -66,7 +66,7 @@ export default function LawnMowingPage() {
         },
         {
           question: "What areas do you serve for lawn mowing?",
-          answer: "We provide weekly mowing throughout Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
+          answer: "Our weekly residential routes focus on Bend and Redmond. For other locations, share your address and property type so we can confirm availability.",
         },
       ]}
     />

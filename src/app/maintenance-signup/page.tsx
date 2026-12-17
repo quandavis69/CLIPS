@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import MaintenanceSignupForm from "@/components/MaintenanceSignupForm";
 
 export const metadata: Metadata = {
-  title: "Build Your Own Premium Maintenance Package | Clips Lawn Care - Bend, OR",
-  description: "Start with weekly lawn maintenance at $60/week and customize your package with Irrigation Control, fertilization, weed control, aeration, dethatching, and Bi-Weekly Property Cleanup in Bend, Redmond, Sunriver, Prineville, Powell Butte, and La Pine, Oregon.",
+  title: "Weekly Lawn Care Plans in Bend, OR | Clips Lawn Care",
+  description: "Build a weekly lawn care plan from $60. Choose fertilization, weed control and irrigation monitoring from $17 extra per week. Request a free quote in Bend, OR.",
   alternates: { canonical: "/maintenance-signup" },
 };
 

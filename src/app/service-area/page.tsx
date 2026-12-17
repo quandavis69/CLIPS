@@ -16,7 +16,7 @@ const serviceAreas = [
   },
   {
     city: "Redmond",
-    description: "Serving the growing Redmond community with reliable lawn care and landscaping services.",
+    description: "Request a weekly mowing plan or a one-time cleanup in Redmond. Include your neighborhood so we can check availability on the nearest route.",
     highlights: ["Downtown Redmond", "Eagle Crest", "Canyon Rim", "Dry Canyon"],
     fullService: true,
   },
@@ -34,8 +34,8 @@ const serviceAreas = [
   },
   {
     city: "Powell Butte",
-    description: "Reliable lawn care and landscaping for homes and rural properties in Powell Butte.",
-    highlights: ["Crook County", "Rural & Acreage Properties"],
+    description: "For Powell Butte and Brasada Ranch, include your neighborhood and any gate or contractor access requirements when requesting an estimate.",
+    highlights: ["Brasada Ranch", "Rural & Acreage Properties"],
     fullService: true,
   },
   {
@@ -58,7 +58,7 @@ export default function ServiceAreaPage() {
               Proudly Serving Central Oregon
             </h1>
             <p className="text-xl text-green-100">
-              From Bend to La Pine, we provide premium lawn care services throughout Central Oregon. Find out if we service your area.
+              We’re based in Bend. For Tumalo and other nearby communities, send your property address and the service you need so we can confirm route availability.
             </p>
           </div>
         </div>
