@@ -175,26 +175,26 @@ export default function ContactForm() {
   return (
     <div className="min-h-screen pt-20 bg-black">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-green-800 to-green-900 py-20">
+      <section className="bg-gradient-to-br from-[#103924] to-[#081810] py-9">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-green-400 font-semibold text-sm uppercase tracking-wider">Contact Us</span>
-            <h1 className="text-5xl md:text-6xl font-extrabold text-white mt-2 mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mt-2 mb-6 tracking-tight">
               Get Your Free Quote
             </h1>
             <p className="text-xl text-green-100">
-              Ready to transform your lawn? Fill out the form below or give us a call. We&apos;ll get back to you within 24 hours.
+              Choose a site visit or a virtual estimate. Prefer to talk? <a className="underline" href="tel:+15413058500">Call 541-305-8500</a>.
             </p>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 bg-black">
+      <section className="py-8 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Info */}
-            <div className="lg:col-span-1">
+            <div className="order-2 lg:order-1 lg:col-span-1">
               <h2 className="text-2xl font-bold text-white mb-6">Get In Touch</h2>
 
               <div className="space-y-6">
@@ -254,8 +254,8 @@ export default function ContactForm() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-800">
+            <div className="order-1 lg:order-2 lg:col-span-2">
+              <div className="bg-gray-900 rounded-2xl shadow-lg p-4 sm:p-8 border border-gray-800">
                 <h2 className="text-2xl font-bold text-white mb-6">Request a Free Quote</h2>
 
                 {isSubmitted ? (
@@ -296,11 +296,11 @@ export default function ContactForm() {
                         </label>
                         <input
                           type="text"
-                          id="name"
+                          id="name" autoComplete="name"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-500"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
                           placeholder="John Smith"
                         />
                       </div>
@@ -310,11 +310,11 @@ export default function ContactForm() {
                         </label>
                         <input
                           type="email"
-                          id="email"
+                          id="email" autoComplete="email"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-500"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
                           placeholder="john@example.com"
                         />
                       </div>
@@ -327,10 +327,10 @@ export default function ContactForm() {
                         </label>
                         <input
                           type="tel"
-                          id="phone"
+                          id="phone" autoComplete="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-500"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
                           placeholder="(541) 555-0123"
                         />
                       </div>
@@ -361,10 +361,10 @@ export default function ContactForm() {
                         </label>
                         <input
                           type="text"
-                          id="address"
+                          id="address" autoComplete="street-address"
                           value={formData.address}
                           onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-500"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
                           placeholder="123 Main St"
                         />
                       </div>
@@ -374,11 +374,11 @@ export default function ContactForm() {
                         </label>
                         <input
                           type="text"
-                          id="city"
+                          id="city" autoComplete="address-level2"
                           list="cities"
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-500"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
                           placeholder="Bend"
                         />
                         <datalist id="cities">
@@ -534,7 +534,7 @@ export default function ContactForm() {
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors resize-none text-white placeholder-gray-500"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors resize-none text-white placeholder-gray-400"
                         placeholder="Describe your lawn care needs, property size, and any specific concerns..."
                       />
                     </div>
